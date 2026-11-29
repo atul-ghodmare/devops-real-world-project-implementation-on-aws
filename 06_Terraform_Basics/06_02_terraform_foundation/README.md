@@ -107,6 +107,17 @@ terraform validate
 # See execution plan
 terraform plan
 
+# We can save the plan in a file, we can pass this exact plan after review in ci so that there should not be any surprises
+terraform plan -out=s3planv1
+# This plan file is binary not human readable hence to see the plan
+terraform show s3planv1
+
+# To see the json version of this plan
+terraform show -json s3planv1 > s3planv1.json
+
+# To apply the plan file
+terraform apply s3planv1
+
 # Create resources
 terraform apply -auto-approve
 
