@@ -87,6 +87,13 @@ This makes the code reusable across different environments.
 
 * Uses `data "aws_region"` to fetch current AWS region details.
 * Uses `locals` block to create dynamic names and reuse logic (like resource naming conventions).
+* In this we will use slice function of tf which will
+* slice extracts some consecutive elements from within a list exa:  slice(list, startindex, endindex) in this startindex is inclusive and endindex is exclusive
+* Uses `cidr subnet function` > cidrsubnet calculates a subnet address within given IP network address prefix.
+* exa: cidrsubnet(prefix, newbits, netnum)
+* prefix must be given in CIDR notation
+* newbits is the number of additional bits with which to extend the prefix. For example, if given a prefix ending in /16 and a newbits value of 4, the resulting subnet address will have length /20.
+* netnum is a whole number that can be represented as a binary integer with no more than newbits binary digits, which will be used to populate the additional bits added to the prefix.
 
 ---
 
@@ -98,10 +105,19 @@ Creates:
 * Internet Gateway
 * Route Table
 * Public Subnets
+* private subnets
+* internet gateway
+* nat gateway
 * Route Table and 
 * Route Table Associations
 
 Each resource is tagged using input variables and locals.
+For tagging we are using merge function of tf as follows:
+* tags = merge(var.tags, { Name = "${var.environment_name}-vpc"}) # IT will create 2 tags for resource
+
+* Terraform meta argument(https://developer.hashicorp.com/terraform/language/meta-arguments)- depends_on, count, for_each, lifecycle, provider, providers
+* We are creating 1 nat gateway in 1 public subnet but we have created subnet using for_each meta argument means we need to fetch only 1 public subnet , for this we can use values function which will convert the map into value of those map
+exa: values({a=3, b=5, c=2}) output will be [3, 5, 2] 
 
 ---
 
