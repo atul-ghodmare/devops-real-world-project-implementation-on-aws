@@ -36,7 +36,7 @@ We’ll create an **S3 Bucket** on AWS with a **random suffix** to keep the name
 ---
 
 ## Step-03: Terraform Manifests
-
+### Note : ~> means only within the version available exa: from 6.0.0 to 6.x.x but wont contain 7.x.x
 ### c1-versions.tf
 
 ```hcl
