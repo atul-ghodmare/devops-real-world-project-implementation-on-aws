@@ -61,6 +61,7 @@ provider "aws" {
 
 ---
 
+### Note: In docs argument means what we can provide during creation of resource and attribute is what output we get from the resource exa: id number, result number etc
 ### c2-s3bucket.tf
 
 ```hcl
