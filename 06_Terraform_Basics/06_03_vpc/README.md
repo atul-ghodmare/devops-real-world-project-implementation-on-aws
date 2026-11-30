@@ -94,6 +94,8 @@ This makes the code reusable across different environments.
 * prefix must be given in CIDR notation
 * newbits is the number of additional bits with which to extend the prefix. For example, if given a prefix ending in /16 and a newbits value of 4, the resulting subnet address will have length /20.
 * netnum is a whole number that can be represented as a binary integer with no more than newbits binary digits, which will be used to populate the additional bits added to the prefix.
+* terraform state list -> It will show all the resources summary managed by tf but after the apply of tf file
+* terraform show -> It will show all the details of state file but in hcl lang and not in json which is the outcome of tf state file
 
 ---
 
